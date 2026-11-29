@@ -6,12 +6,21 @@
   "author": "leumassopmac",
   "type": "module",
   "imports": {
-    "#domain/*": "./Core/Domain/*",
-    "#errors/*": "./Core/Errors/*",
-    "#use-cases/*": "./Core/User-cases/*",
-    "#repository": "./Core/Repositories/repository.js"
+    "#domain/*": "./Src/Core/Domain/*",
+    "#errors/*": "./Src/Core/Errors/*",
+    "#use-cases/*": "./Src/Core/Use-cases/*",
+    "#repository": "./Src/Core/Repositories/repository.js"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "build": "node esbuild.mjs",
+    "dev": "node esbuild.mjs  --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
   }
 }
