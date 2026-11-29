@@ -3,17 +3,19 @@ import * as esbuild from 'esbuild'
 const watch = process.argv.includes('--watch')
 
 const options = {
-  entryPoints: [
-    'Src/**/*.jsx',
-    'Src/**/*.js',
-    'Src/**/*.css'
-  ],
-  bundle: false,
+  entryPoints: ['Src/main.jsx'],
+  bundle: true,
+  platform: 'browser',
+  format: 'iife',
   outdir: 'Dist',
-  loader: {
-    '.jsx': 'jsx'
-  },
-  sourcemap: true
+  jsx: 'automatic',
+  sourcemap: true,
+  alias: {
+    '#domain/*': './Src/Core/Domain/*',
+    '#errors/*': './Src/Core/Errors/*',
+    '#use-cases/*': './Src/Core/Use-cases/*',
+    '#repository': './Src/Core/Repositories/repository.js'
+  }
 }
 
 if (watch) {
