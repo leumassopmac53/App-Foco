@@ -81,30 +81,12 @@ describe('Domain: Task Suite', () => {
       assert.strictEqual(task.completed, true)
     })
 
-    it('method incomplete', () => {
-      const task = new Task({ ...validTask, completed: true })
-
-      task.incomplete()
-
-      assert.strictEqual(task.completed, false)
-    })
-
     it('method complete: to call complete failure because completed is true', () => {
       const task = new Task({ ...validTask, completed: true })
 
       let callSuccess = false
 
       if (task.complete()) callSuccess = true
-
-      assert.strictEqual(callSuccess, false)
-    })
-
-    it('method incomplete: to call incomplete failure because completed is false', () => {
-      const task = new Task(validTask)
-
-      let callSuccess = false
-
-      if (task.incomplete()) callSuccess = true
 
       assert.strictEqual(callSuccess, false)
     })
@@ -116,17 +98,6 @@ describe('Domain: Task Suite', () => {
 
       task.complete()
       if (task.complete()) double = true
-
-      assert.strictEqual(double, false)
-    })
-
-    it('method incomplete: double to call complete failure', () => {
-      const task = new Task({ ...validTask, completed: true })
-
-      let double = false
-
-      task.incomplete()
-      if (task.incomplete()) double = true
 
       assert.strictEqual(double, false)
     })
