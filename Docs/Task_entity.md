@@ -15,7 +15,6 @@ Esta entity atua como o principal objeto de trabalho dentro do domínio, servind
 - O campo **completed** deve ser um booleano que inicia como `false` e reflete o status da tarefa.
 - Não são permitidos campos extras além dos definidos; qualquer propriedade fora do escopo gera um erro de validação.
 - Uma tarefa **concluída** não pode ser marcada novamente como concluída — a operação retorna `false`.
-- Uma tarefa **pendente** pode voltar ao estado de incompleta, permitindo reverter o status caso seja necessário.
 - Após a conclusão via caso de uso `complete-task`, a tarefa é removida do repositório, liberando espaço para novas tarefas.
 
 ## Propriedades
@@ -32,10 +31,6 @@ Esta entity atua como o principal objeto de trabalho dentro do domínio, servind
 ### `complete()`
 
 Marca a tarefa como concluída. Retorna `true` se a operação for bem-sucedida e `false` se a tarefa já estiver concluída. Esta ação dispara o processo de conversão da tarefa em recompensa de pontos.
-
-### `incomplete()`
-
-Reverte o status da tarefa para pendente. Retorna `true` se a tarefa estava concluída e foi revertida com sucesso, ou `false` se a tarefa já era pendente.
 
 ## Getters
 
