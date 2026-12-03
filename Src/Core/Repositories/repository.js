@@ -2,11 +2,11 @@ import RepositoryError from '#errors/Repository-error.js'
 
 export default class Repository {
   async getBalance(){
-    
+    throw new RepositoryError("Method 'setBalance()' must be implemented.")
   }
   
   async setBalance(){
-    
+    throw new RepositoryError("Method 'getBalance()' must be implemented.")
   }
   
   async add(task) {
