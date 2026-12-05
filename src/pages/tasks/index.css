@@ -1,0 +1,22 @@
+#pageTasks {
+  width: 100%;
+  height: 100%;
+
+  position: relative;
+
+  display: flex;
+  flex-direction: row;
+}
+
+#pageTasks #buttonAddTask {
+  position: absolute;
+  left: 90%;
+  top: 90%;
+
+  transform: translate(-50%, -50%);
+
+  width: 64px;
+  height: 64px;
+
+  background: var(--primary);
+}
