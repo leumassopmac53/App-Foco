@@ -57,7 +57,3 @@
 
   border-radius: var(--radius-md);
 }
-
-.active {
-  background: red;
-}
