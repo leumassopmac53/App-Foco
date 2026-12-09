@@ -1,5 +1,5 @@
 import { Outlet, useNavigate, useLocation } from 'react-router'
-import {  useState } from 'react'
+import { useState } from 'react'
 import './index.css'
 import IconTask from '../../public/IconTask.jsx'
 import IconMarket from '../../public/IconMarket.jsx'
@@ -16,22 +16,24 @@ function Layout() {
       <header>
         <h1>Foco</h1>
         <nav>
-          <button onClick={() => navigate('/')}>
-            <IconTask color={isTask ? 
-            'var(--primary)' : 
-            'var(--primary-soft)'}/>
+          <button 
+            onClick={() => navigate('/')}
+            className={isTask ? 'active': ''}>
+            <IconTask
+              color='var(--primary)' />
           </button>
 
-          <button onClick={() => navigate('/market')}>
-            <IconMarket color={isMarket ? 
-            'var(--primary)' : 
-            'var(--primary-soft)'}/>
+          <button 
+            onClick={() => navigate('/market')}
+            className={isMarket ? 'active': ''}>
+            <IconMarket
+              color='var(--primary)' />
           </button>
         </nav>
       </header>
 
       <main>
-        <Outlet />
+          <Outlet/>
       </main>
 
       <footer>
