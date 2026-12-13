@@ -8,15 +8,44 @@
   flex-direction: column;
 }
 
+#pageMarket > *:not(#buttonAddTask) {
+  animation: init 700ms;
+}
+
 #pageMarket #buttonAddTask {
   position: absolute;
   left: 90%;
   top: 90%;
 
   transform: translate(-50%, -50%);
+  animation: initBotton 1s ease;
 
   width: 64px;
   height: 64px;
 
   background: var(--primary);
+}
+
+@keyframes init {
+  from {
+    transform: translateX(-100px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate(0);
+    opacity: 1;
+  }
+}
+
+@keyframes initBotton {
+  from {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
 }
