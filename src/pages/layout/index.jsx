@@ -3,6 +3,7 @@ import { useState } from 'react'
 import './index.css'
 import IconTask from '../../public/IconTask.jsx'
 import IconMarket from '../../public/IconMarket.jsx'
+import PointsComponent from '#components/pointsComponent/index.jsx'
 
 function Layout() {
   const navigate = useNavigate()
@@ -15,28 +16,33 @@ function Layout() {
     <div id="pageLayout">
       <header>
         <h1>Foco</h1>
-        <nav>
-          <button 
-            onClick={() => navigate('/')}
-            className={isTask ? 'active': ''}>
-            <IconTask
-              color='var(--primary)' />
-          </button>
+        <div>
+          <nav>
+            <button
+              onClick={() => navigate('/')}
+              className={isTask ? 'active' : ''}>
+              <IconTask
+                color='var(--primary)' />
+            </button>
 
-          <button 
-            onClick={() => navigate('/market')}
-            className={isMarket ? 'active': ''}>
-            <IconMarket
-              color='var(--primary)' />
-          </button>
-        </nav>
+            <button
+              onClick={() => navigate('/market')}
+              className={isMarket ? 'active' : ''}>
+              <IconMarket
+                color='var(--primary)' />
+            </button>
+          </nav>
+
+          <PointsComponent points={0} size={24} />
+        </div>
       </header>
 
       <main>
-          <Outlet/>
+        <Outlet />
       </main>
 
       <footer>
+        <p>© 2026</p>
       </footer>
     </div>
   )
