@@ -1,17 +1,27 @@
 import { Outlet, useNavigate, useLocation } from 'react-router'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './index.css'
 import IconTask from '../../public/IconTask.jsx'
 import IconMarket from '../../public/IconMarket.jsx'
 import PointsComponent from '#components/pointsComponent/index.jsx'
+import repository from '#repositories/tasks-repository-ipml.js'
 
 function Layout() {
   const navigate = useNavigate()
   const location = useLocation()
 
+  const [points, setPoints] = useState(0)
+
   const isTask = location.pathname === '/'
   const isMarket = location.pathname === '/market'
 
+  async function getPoints() {
+    const balance = await repository.getPointAccount()
+    setPoints(balance.balance)
+  }
+
+  useEffect(()=>{getPoints()}, [])
+  
   return (
     <div id="pageLayout">
       <header>
@@ -33,7 +43,7 @@ function Layout() {
             </button>
           </nav>
 
-          <PointsComponent points={0} size={24} />
+          <PointsComponent points={points} size={24} />
         </div>
       </header>
 

@@ -22,7 +22,27 @@ export default function openDatabase() {
     }
 
     request.onsuccess = () => {
-      resolve(request.result)
+      const database = request.result
+      const transaction = database.transaction('pointAccounts', 'readwrite')
+      const store = transaction.objectStore('pointAccounts')
+      const accountRequest = store.get('main')
+
+      accountRequest.onsuccess = () => {
+        if (!accountRequest.result) {
+          store.add({
+            id: 'main',
+            balance: 0,
+            maxBalance: 100,
+            minBalance: 0,
+            maxDebit: 50,
+            maxCredit: 50
+          })
+        }
+      }
+
+      transaction.oncomplete = () => resolve(database)
+      transaction.onerror = () => reject(transaction.error)
+      transaction.onabort = () => reject(transaction.error)
     }
 
     request.onerror = () => {

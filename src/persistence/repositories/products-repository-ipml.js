@@ -4,7 +4,7 @@ import openDataBase from '../openDataBase.js'
 
 const productRepository = new Repository()
 
-productRepository.setBalance = async (balance) => {
+productRepository.setPointAccount = async (balance) => {
   const db = await openDataBase('Foco30')
   const transaction = db.transaction('pointAccounts', 'readwrite')
   const store = transaction.objectStore('pointAccounts')
@@ -20,10 +20,7 @@ productRepository.setBalance = async (balance) => {
         return
       }
 
-      const update = store.put({
-        ...account,
-        balance
-      })
+      const update = store.put({...balance, id: 'main'})
 
       update.onsuccess = () => resolve(update.result)
       update.onerror = () => reject(update.error)
@@ -33,7 +30,7 @@ productRepository.setBalance = async (balance) => {
   })
 }
 
-productRepository.getBalance = async () => {
+productRepository.getPointAccount = async () => {
   const db = await openDataBase('Foco30')
   const transaction = db.transaction('pointAccounts', 'readonly')
   const store = transaction.objectStore('pointAccounts')
@@ -42,7 +39,9 @@ productRepository.getBalance = async () => {
     const request = store.get('main')
 
     request.onsuccess = () => {
-      resolve(request.result?.balance ?? null)
+      const {id, ...balance} = request.result
+      
+      resolve(balance)
     }
 
     request.onerror = () => reject(request.error)
@@ -81,7 +80,7 @@ productRepository.findById = async (id) => {
 
   return new Promise((resolve, reject) => {
     const request = store.get(id)
-    request.onsuccess = () => resolve(request.result)
+    request.onsuccess = () => resolve({ok: true, content: request.result})
     request.onerror = () => reject(request.error)
   })
 }
@@ -105,7 +104,7 @@ productRepository.delete = async (id) => {
 
   return new Promise((resolve, reject) => {
     const request = store.delete(id)
-    request.onsuccess = () => resolve()
+    request.onsuccess = () => resolve({ok: true})
     request.onerror = () => reject(request.error)
   })
 }

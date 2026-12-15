@@ -32,6 +32,10 @@ export default defineConfig({
           replacement: resolve(__dirname, 'src/components/$1')
         },
         {
+          find: /^#repositories\/(.*)$/,
+          replacement: resolve(__dirname, 'src/persistence/repositories/$1')
+        },
+        {
           find: '#repository',
           replacement: resolve(__dirname, 'src/core/repositories/repository.js')
         }

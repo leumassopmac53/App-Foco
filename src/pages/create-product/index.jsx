@@ -1,13 +1,45 @@
-import './index.css';
+import './index.css'
+import repository from '#repositories/products-repository-ipml.js'
+import createAProduct from '#use-cases/create-Product.js'
+import { useNavigate } from 'react-router'
 
 function CreateTaskPage() {
+  const navigate = useNavigate()
+  
+  async function create(event) {
+    try {
+      event.preventDefault()
+
+      const form = new FormData(event.currentTarget)
+
+      const product = {
+        id: crypto.randomUUID(),
+        name: form.get('name'),
+        points: Number(form.get('points')),
+        description: form.get('description'),
+        category: form.get('category')
+      }
+
+      const result = await createAProduct(product, repository)
+
+      if (!result.ok) alert(result.message)
+
+      navigate('/market')
+    }
+    catch (err) {
+      alert(err.name)
+      alert(err.message)
+      alert(err.stack)
+    }
+  }
+
   return (
     <div id="pageCreateProduct">
       <header>
         <h2>Criar Produto</h2>
       </header>
       <main>
-        <form id="taskForm">
+        <form onSubmit={create} id="taskForm">
           <div>
             <label htmlFor="name">Nome</label>
             <input type="text" id="name" name="name" required />
@@ -28,10 +60,10 @@ function CreateTaskPage() {
         </form>
       </main>
       <footer>
-       <p>© 2026</p>
+        <p>© 2026</p>
       </footer>
     </div>
-  );
+  )
 }
 
-export default CreateTaskPage;
+export default CreateTaskPage
