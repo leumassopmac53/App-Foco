@@ -4,6 +4,14 @@ import { BrowserRouter } from 'react-router'
 import './global.css'
 import App from './App.jsx'
 
+function sw() {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/w.js')
+    })
+  }
+}
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
