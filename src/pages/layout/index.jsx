@@ -1,8 +1,8 @@
 import { Outlet, useNavigate, useLocation } from 'react-router'
 import { useState, useEffect } from 'react'
 import './index.css'
-import IconTask from '../../public/IconTask.jsx'
-import IconMarket from '../../public/IconMarket.jsx'
+import IconTask from '../../icons/IconTask.jsx'
+import IconMarket from '../../icons/IconMarket.jsx'
 import PointsComponent from '#components/pointsComponent/index.jsx'
 import repository from '#repositories/tasks-repository-ipml.js'
 

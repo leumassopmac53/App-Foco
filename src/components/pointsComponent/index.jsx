@@ -1,4 +1,4 @@
-import IconComponent from '../../public/iconCoin.jsx'
+import IconComponent from '../../icons/IconCoin.jsx'
 import './index.css'
 
 function PointsComponent({points, size = 32}) {

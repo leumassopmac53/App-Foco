@@ -7,10 +7,12 @@ import App from './App.jsx'
 function sw() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/w.js')
+      navigator.serviceWorker.register('/sw.js')
     })
   }
 }
+
+sw()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
