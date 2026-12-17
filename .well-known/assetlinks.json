@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.onrender.app_foco.twa",
+        "sha256_cert_fingerprints": ["56:26:14:3D:3C:CC:65:25:C3:B7:7D:33:55:00:95:FF:11:AA:07:8F:18:C8:36:62:F5:26:18:08:F9:75:CC:88"]
+      }
+    }]
