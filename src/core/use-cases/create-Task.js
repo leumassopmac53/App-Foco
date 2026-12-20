@@ -1,25 +1,38 @@
 import Task from '#domain/Task.js'
 
-export default async function createTask(t, repository){
+/**
+ * Creates a task using the provided data and stores its properties
+ * in the repository.
+ *
+ * @param {Object} t - The data used to create the task.
+ * @param {Repository} repository - The repository used to store the task.
+ *
+ * @returns {Promise<{ok: boolean, message: string, name: string}>}
+ * Indicates whether the task was successfully created.
+ *
+ * @throws {Error} Rethrows unexpected errors.
+ */
+
+export default async function createTask(t, repository) {
   try {
     const task = new Task(t)
 
-    const {id, title, points, completed} = task
-    
+    const { id, title, points, completed } = task
+
     await repository.add({
       id, title, points, completed
     })
 
-    return {ok: true, message: '', name: ''}
+    return { ok: true, message: '', name: '' }
   }
-  catch(erro){
-    switch(erro.name){
+  catch (erro) {
+    switch (erro.name) {
       case 'DomainError':
-        return {ok: false, message: erro.message, name: erro.name}
+        return { ok: false, message: erro.message, name: erro.name }
         break
-        
+
       case 'RepositoryError':
-        return {ok: false, message: erro.message, name: erro.name}
+        return { ok: false, message: erro.message, name: erro.name }
         break
 
       default:

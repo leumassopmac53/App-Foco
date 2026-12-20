@@ -1,19 +1,19 @@
 import RepositoryError from '#errors/Repository-error.js'
 
 export default class Repository {
-  async getBalance(){
+  async getBalance() {
     throw new RepositoryError("Method 'setBalance()' must be implemented.")
   }
-  
-  async setBalance(){
+
+  async setBalance() {
     throw new RepositoryError("Method 'getBalance()' must be implemented.")
   }
-  
-  async add(task) {
+
+  async add() {
     throw new RepositoryError("Method 'add()' must be implemented.")
   }
 
-  async save(task) {
+  async save() {
     throw new RepositoryError("Method 'save()' must be implemented.")
   }
 
@@ -25,7 +25,7 @@ export default class Repository {
     throw new RepositoryError("Method 'findAll()' must be implemented.")
   }
 
-  async delete(id) {
+  async delete() {
     throw new RepositoryError("Method 'delete()' must be implemented.")
   }
 }

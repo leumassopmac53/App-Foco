@@ -43,7 +43,7 @@ export default defineConfig({
 
   },
   server: {
-    port: 3025,
+    port: 5173,
     strictPort: true
   }
 })
