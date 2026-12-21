@@ -3,6 +3,6 @@
       "target": {
         "namespace": "android_app",
         "package_name": "com.onrender.app_foco.twa",
-        "sha256_cert_fingerprints": ["68:2F:A6:CC:21:45:39:19:C2:F1:8A:84:68:AE:4D:56:C6:5A:87:97:99:9B:DA:ED:34:A3:98:0C:89:61:D8:5B"]
+        "sha256_cert_fingerprints": ["E2:C3:6D:98:CF:EE:12:C4:6B:42:02:EB:8A:07:5A:FF:EC:9B:27:50:71:7C:CE:28:B5:1A:52:A2:79:7E:CB:C7"]
       }
     }]
