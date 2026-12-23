@@ -28,7 +28,7 @@ export default async function completeTask(id, repository) {
 
     if (!t.ok) return t
 
-    const task = new Task(t.content)
+    const task = new Task(t.content, account.maxCredit)
 
     if (!task.complete()) return { ok: false, message: 'task was complete' }
 

@@ -215,6 +215,6 @@ describe('use case: complete a task', () => {
     const result = await completeATask('task_01', repository)
 
     assert.equal(0, config_bank.balance)
-    assert.equal(result.message, 'task points value out scope')
+    assert.equal(result.message, 'Property length is too large: points')
   })
 })

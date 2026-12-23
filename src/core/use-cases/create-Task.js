@@ -15,7 +15,9 @@ import Task from '#domain/Task.js'
 
 export default async function createTask(t, repository) {
   try {
-    const task = new Task(t)
+    const bankConfig = await repository.getPointAccount()
+    
+    const task = new Task(t, bankConfig.maxCredit)
 
     const { id, title, points, completed } = task
 

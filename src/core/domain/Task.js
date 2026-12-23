@@ -33,10 +33,9 @@ export default class Task {
   #title
   #points
   #completed
-
   
-  constructor(task) {
-    this.#inputValidation(task)
+  constructor(task, pointsMax) {
+    this.#inputValidation(task, pointsMax)
 
     const { id, title, points, completed } = task
 
@@ -48,7 +47,7 @@ export default class Task {
 
 
   // INPUT VALIDATION
-  #inputValidation(task) {
+  #inputValidation(task, pointsMax) {
     function validateType(vari, type, n) {
       if (typeof vari !== type) throw new DomainError(n)
     }
@@ -57,6 +56,14 @@ export default class Task {
       if (vari.trim().length > length) throw new DomainError(n)
       else if (vari.length === 0) throw new DomainError(n)
     }
+
+    // checks of pointsMax
+    if(pointsMax === undefined) throw new DomainError('pointsMax no defined')
+    
+    if(
+      typeof pointsMax !== 'number' ||
+      !Number.isFinite(pointsMax)
+    ) throw DomainError(`${pointsMax} isn't a number`)
 
     // check whether task is an object
     if (typeof task !== 'object') throw new DomainError("Not an Object")
@@ -84,7 +91,7 @@ export default class Task {
     // length validations
     validateLength(id, 100, "Property length is too large: id")
     validateLength(title, 50, "Property length is too large: title")
-    if (points > 1000) throw new DomainError("Property length is too large: points")
+    if (points > pointsMax) throw new DomainError("Property length is too large: points")
   }
 
   

@@ -13,7 +13,7 @@ const validTask = {
 describe('Domain: Task Suite', () => {
   describe('Create Task instance', () => {
     it('should create a Task instance', () => {
-      const task = new Task(validTask)
+      const task = new Task(validTask, 50)
       assert.ok(task)
     })
 
@@ -74,7 +74,7 @@ describe('Domain: Task Suite', () => {
 
   describe('Methods of Class Task', () => {
     it('method complete', () => {
-      const task = new Task(validTask)
+      const task = new Task(validTask, 50)
 
       task.complete()
 
@@ -82,7 +82,7 @@ describe('Domain: Task Suite', () => {
     })
 
     it('method complete: to call complete failure because completed is true', () => {
-      const task = new Task({ ...validTask, completed: true })
+      const task = new Task({ ...validTask, completed: true }, 50)
 
       let callSuccess = false
 
@@ -92,7 +92,7 @@ describe('Domain: Task Suite', () => {
     })
 
     it('method complete: double to call complete failure', () => {
-      const task = new Task(validTask)
+      const task = new Task(validTask, 50)
 
       let double = false
 

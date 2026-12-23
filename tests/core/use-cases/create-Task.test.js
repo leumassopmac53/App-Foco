@@ -11,6 +11,12 @@ repository.add = task => {
   bank[task.id] = task
 }
 
+repository.getPointAccount = () =>{
+  return {
+    maxCredit: 50
+  }
+}
+
 describe('Use Case Suite: Create a Task', () => {
   const task_valid = {
     id: 'Test-createATask',
