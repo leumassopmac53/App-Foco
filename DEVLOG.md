@@ -1,4 +1,9 @@
 # DEVELOG
 
 ## 08/12 dev
-Hoje eu finalmente acabei o compoenent do market. 
+Today I finished the market component.
+
+## 12/22 
+
+### note
+do the audit.
