@@ -15,7 +15,7 @@ describe('use case: sell a product', () => {
       }
     }
 
-    let config_balance = {
+    let config_bank = {
       balance: 100,
       maxBalance: 1000,
       minBalance: 0,
@@ -33,10 +33,10 @@ describe('use case: sell a product', () => {
       return { ok: true, content: product }
     }
 
-    repository.getPointAccount = async () => config_balance
+    repository.getPointAccount = async () => config_bank
 
     repository.setPointAccount = async config => {
-      config_balance = config
+      config_bank = config
     }
 
     repository.delete = async id => {
@@ -48,7 +48,7 @@ describe('use case: sell a product', () => {
     const result = await sellProduct('prod_01', repository)
 
     assert.ok(result.ok)
-    assert.equal(70, config_balance.balance)
+    assert.equal(70, config_bank.balance)
   })
 
   it("case invalid: repository isn't instance of entity Repository", async () => {
@@ -62,7 +62,7 @@ describe('use case: sell a product', () => {
       }
     }
 
-    let config_balance = {
+    let config_bank = {
       balance: 100,
       maxBalance: 1000,
       minBalance: 0,
@@ -80,10 +80,10 @@ describe('use case: sell a product', () => {
       return { ok: true, content: product }
     }
 
-    repository.getPointAccount = async () => config_balance
+    repository.getPointAccount = async () => config_bank
 
     repository.setPointAccount = async config => {
-      config_balance = config
+      config_bank = config
     }
 
     repository.delete = async id => {
@@ -101,7 +101,7 @@ describe('use case: sell a product', () => {
   it('case invalid: product not found', async () => {
     const bank = {}
 
-    let config_balance = {
+    let config_bank = {
       balance: 100,
       maxBalance: 1000,
       minBalance: 0,
@@ -119,10 +119,10 @@ describe('use case: sell a product', () => {
       return { ok: true, content: product }
     }
 
-    repository.getPointAccount = async () => config_balance
+    repository.getPointAccount = async () => config_bank
 
     repository.setPointAccount = async config => {
-      config_balance = config
+      config_bank = config
     }
 
     repository.delete = async id => {
@@ -135,7 +135,7 @@ describe('use case: sell a product', () => {
 
     assert.ok(!result.ok)
     assert.equal(result.message, 'not found')
-    assert.equal(100, config_balance.balance)
+    assert.equal(100, config_bank.balance)
   })
 
   it('case invalid: product points value out scope', async () => {
@@ -149,7 +149,7 @@ describe('use case: sell a product', () => {
       }
     }
 
-    let config_balance = {
+    let config_bank = {
       balance: 100,
       maxBalance: 1000,
       minBalance: 0,
@@ -167,10 +167,10 @@ describe('use case: sell a product', () => {
       return { ok: true, content: product }
     }
 
-    repository.getPointAccount = async () => config_balance
+    repository.getPointAccount = async () => config_bank
 
     repository.setPointAccount = async config => {
-      config_balance = config
+      config_bank = config
     }
 
     repository.delete = async id => {
@@ -184,7 +184,7 @@ describe('use case: sell a product', () => {
     assert.ok(!result.ok)
     assert.equal(result.name, 'DomainError')
     assert.equal(result.message, 'Property value out of scope: points')
-    assert.equal(100, config_balance.balance)
+    assert.equal(100, config_bank.balance)
   })
 
   it('case invalid: debit exceeds maxDebit limit', async () => {
@@ -198,7 +198,7 @@ describe('use case: sell a product', () => {
       }
     }
 
-    let config_balance = {
+    let config_bank = {
       balance: 100,
       maxBalance: 1000,
       minBalance: 0,
@@ -216,10 +216,10 @@ describe('use case: sell a product', () => {
       return { ok: true, content: product }
     }
 
-    repository.getPointAccount = async () => config_balance
+    repository.getPointAccount = async () => config_bank
 
     repository.setPointAccount = async config => {
-      config_balance = config
+      config_bank = config
     }
 
     repository.delete = async id => {
@@ -231,6 +231,6 @@ describe('use case: sell a product', () => {
     const result = await sellProduct('prod_01', repository)
 
     assert.ok(!result.ok)
-    assert.equal(100, config_balance.balance)
+    assert.equal(100, config_bank.balance)
   })
 })

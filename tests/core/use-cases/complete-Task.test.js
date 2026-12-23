@@ -14,7 +14,7 @@ describe('use case: complete a task', () => {
       }
     }
 
-    let config_balance = {
+    let config_bank = {
       balance: 0,
       maxBalance: 1000,
       minBalance: 0,
@@ -32,9 +32,9 @@ describe('use case: complete a task', () => {
       return { ok: true, content: task }
     }
 
-    repository.getPointAccount = async () => config_balance
+    repository.getPointAccount = async () => config_bank
 
-    repository.setPointAccount = async config => config_balance = config
+    repository.setPointAccount = async config => config_bank = config
 
     repository.delete = async id =>{
       if(!Object.hasOwn(bank, id)) return {ok: false, message: "task dont't delete"}
@@ -44,7 +44,7 @@ describe('use case: complete a task', () => {
     
     const result = await completeATask('task_01', repository)
 
-    assert.equal(20, config_balance.balance)
+    assert.equal(20, config_bank.balance)
     assert.ok(result.ok)
   })
   
@@ -58,7 +58,7 @@ describe('use case: complete a task', () => {
       }
     }
 
-    let config_balance = {
+    let config_bank = {
       balance: 0,
       maxBalance: 1000,
       minBalance: 0,
@@ -76,9 +76,9 @@ describe('use case: complete a task', () => {
       return { ok: true, content: task }
     }
 
-    repository.getPointAccount = async () => config_balance
+    repository.getPointAccount = async () => config_bank
 
-    repository.setPointAccount = async config => config_balance = config
+    repository.setPointAccount = async config => config_bank = config
 
     repository.delete = async id =>{
       if(!Object.hasOwn(bank, id)) return {ok: false, message: "task dont't delete"}
@@ -102,7 +102,7 @@ describe('use case: complete a task', () => {
       }
     }
 
-    let config_balance = {
+    let config_bank = {
       balance: 0,
       maxBalance: 1000,
       minBalance: 0,
@@ -120,9 +120,9 @@ describe('use case: complete a task', () => {
       return { ok: true, content: task }
     }
 
-    repository.getPointAccount = async () => config_balance
+    repository.getPointAccount = async () => config_bank
 
-    repository.setPointAccount = async config => config_balance = config
+    repository.setPointAccount = async config => config_bank = config
 
     repository.delete = async id =>{
       if(!Object.hasOwn(bank, id)) return {ok: false, message: "task dont't delete"}
@@ -132,14 +132,14 @@ describe('use case: complete a task', () => {
 
     const result = await completeATask('task_01', repository)
 
-    assert.equal(0, config_balance.balance)
+    assert.equal(0, config_bank.balance)
     assert.ok(!result.ok)
   })
   
   it("case invalid: task not found", async () => {
     const bank = {}
 
-    let config_balance = {
+    let config_bank = {
       balance: 0,
       maxBalance: 1000,
       minBalance: 0,
@@ -157,9 +157,9 @@ describe('use case: complete a task', () => {
       return { ok: true, content: task }
     }
 
-    repository.getPointAccount = async () => config_balance
+    repository.getPointAccount = async () => config_bank
 
-    repository.setPointAccount = async config => config_balance = config
+    repository.setPointAccount = async config => config_bank = config
 
     repository.delete = async id =>{
       if(!Object.hasOwn(bank, id)) return {ok: false, message: "task dont't delete"}
@@ -171,7 +171,7 @@ describe('use case: complete a task', () => {
 
     assert.equal(result.ok, false)
     assert.equal(result.message, 'not found')
-    assert.equal(0, config_balance.balance)
+    assert.equal(0, config_bank.balance)
   })
 
   it('case invalid: task points out scope', async () => {
@@ -184,7 +184,7 @@ describe('use case: complete a task', () => {
       }
     }
 
-    let config_balance = {
+    let config_bank = {
       balance: 0,
       maxBalance: 1000,
       minBalance: 0,
@@ -202,9 +202,9 @@ describe('use case: complete a task', () => {
       return { ok: true, content: task }
     }
 
-    repository.getPointAccount = async () => config_balance
+    repository.getPointAccount = async () => config_bank
 
-    repository.setPointAccount = async config => config_balance = config
+    repository.setPointAccount = async config => config_bank = config
 
     repository.delete = async id =>{
       if(!Object.hasOwn(bank, id)) return {ok: false, message: "task dont't delete"}
@@ -214,7 +214,7 @@ describe('use case: complete a task', () => {
 
     const result = await completeATask('task_01', repository)
 
-    assert.equal(0, config_balance.balance)
+    assert.equal(0, config_bank.balance)
     assert.equal(result.message, 'task points value out scope')
   })
 })

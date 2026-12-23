@@ -1,12 +1,12 @@
 import RepositoryError from '#errors/Repository-error.js'
 
 export default class Repository {
-  async getBalance() {
-    throw new RepositoryError("Method 'setBalance()' must be implemented.")
+  async getPointAccount() {
+    throw new RepositoryError("Method 'getPointAccount()' must be implemented.")
   }
 
-  async setBalance() {
-    throw new RepositoryError("Method 'getBalance()' must be implemented.")
+  async setPointAccount() {
+    throw new RepositoryError("Method 'setPointAccount()' must be implemented.")
   }
 
   async add() {
