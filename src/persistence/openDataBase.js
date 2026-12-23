@@ -32,7 +32,7 @@ export default function openDatabase() {
           store.add({
             id: 'main',
             balance: 0,
-            maxBalance: 100,
+            maxBalance: 1000,
             minBalance: 0,
             maxDebit: 50,
             maxCredit: 50

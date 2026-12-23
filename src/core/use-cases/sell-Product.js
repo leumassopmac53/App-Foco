@@ -27,7 +27,7 @@ export default async function sellProduct(id, repository) {
 
     if (!p.ok) return p
 
-    const product = new Product(p.content)
+    const product = new Product(p.content, bank.maxDebit)
 
     const debited = bank.debit(product.points)
 

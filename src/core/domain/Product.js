@@ -47,9 +47,11 @@ class Product {
   #description
   #category
 
+  #pointsMax
+
   
-  constructor(product) {
-    this.#inputValidation(product)
+  constructor(product, pointsMax) {
+    this.#inputValidation(product, pointsMax)
 
     const { id, name, points, description, category } = product
 
@@ -58,11 +60,13 @@ class Product {
     this.#points = points
     this.#category = category
     this.#description = description
+    
+    this.#pointsMax = pointsMax
   }
 
   
   // INPUT VALIDATION
-  #inputValidation(product) {
+  #inputValidation(product, pointsMax) {
     function validateType(o, t, m) {
       if (typeof o !== t) throw new DomainError(m)
     }
@@ -71,6 +75,16 @@ class Product {
       if (o.trim().length > l) throw new DomainError(m)
       else if (o.length === 0) throw new DomainError(m)
     }
+
+    // checkes of Points
+    if(pointsMax === undefined) throw new DomainError('pointsMax is undefined')
+    
+    if(
+      typeof pointsMax !== 'number' ||
+      !Number.isFinite(pointsMax)
+    ) throw new DomainError(`pointsMax isn't a number`)
+
+    if(pointsMax < 0) throw new DomainError(`pointsMax cannot be negative`)
 
     // check whether product is an object
     if (typeof product !== 'object') throw new DomainError('Not an object')
@@ -107,7 +121,7 @@ class Product {
     validateLength(description, 150, 'Property length is too large: description')
 
     // check whether points quantity is on allow range
-    if (points > 100) throw new DomainError('Property value out of scope: points')
+    if (points > pointsMax) throw new DomainError('Property value out of scope: points')
   }
 
   
@@ -143,7 +157,7 @@ class Product {
     if (
       typeof points !== 'number' ||
       !Number.isFinite(points) ||
-      points > 100
+      points > this.#pointsMax
     ) return false
 
     this.#points = points

@@ -17,7 +17,9 @@ import Product from '#domain/Product.js'
 
 export default async function createProduct(p, repository) {
   try {
-    const product = new Product(p)
+    const bank = await repository.getPointAccount()
+    
+    const product = new Product(p, bank.maxDebit)
 
     const { id, name, points, category, description } = product
 

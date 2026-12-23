@@ -11,6 +11,12 @@ repository.add = Product => {
   bank[Product.id] = Product
 }
 
+repository.getPointAccount = async () => {
+  return {
+    maxDebit: 50
+  }
+}
+
 describe('Use Case Suite: Create a Product', () => {
   const product_valid = {
     id: 'Test-createAProduct',
